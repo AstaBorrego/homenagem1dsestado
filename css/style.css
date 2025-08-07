@@ -1,0 +1,207 @@
+@import url('https://fonts.googleapis.com/css2?family=Delius+Swash+Caps&display=swap');
+:root {
+    --fontPrinc: "Delius Swash Caps", cursive;
+    --fontBase: Arial, Helvetica, sans-serif;
+    --cor1: #4477E1;
+    --cor2: #259DE1;
+    --cor3: #D9E1E5;
+    --cor4: #6EE1B5;
+    --cor5: #8FFAA3;
+}
+
+* {
+    margin: 0px;
+    padding: 0px;
+}
+
+body {
+    font-size: 1.3em;
+    font-family: var(--fontBase);
+}
+
+
+/* header */
+
+header {
+    text-align: center;
+    padding: 30px;
+    background-image: radial-gradient(var(--cor2), var(--cor1));
+}
+
+header h1 {
+    font-size: 3em;
+    font-family: var(--fontPrinc);
+    margin: 10px;
+}
+
+
+/* main */
+
+main {
+    display: flex;
+    align-items: center;
+    justify-items: center;
+    flex-direction: column;
+}
+
+main h2 {
+    font-size: 1.8em;
+    margin: 20px;
+    font-family: var(--fontPrinc);
+}
+
+.row {
+    flex-direction: row;
+    display: flex;
+    gap: 10px;
+}
+
+
+/* inicio */
+
+section#inicio {
+    margin: 20px;
+    max-width: 70vw;
+    text-align: center;
+}
+
+section#inicio p {
+    margin: 15px;
+}
+
+
+/* menções */
+
+section#mencoes {
+    margin: 30px;
+}
+
+section#mencoes article {
+    margin: 10px;
+    margin-top: 30px;
+    width: 30vw;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+section#mencoes p.nome {
+    margin-top: 15px;
+}
+
+
+/* canelinha */
+
+section#canelinha {
+    margin: 30px;
+}
+
+section#canelinha p {
+    margin: 20px;
+}
+
+
+/* foto final */
+
+section#fotoFinal img {
+    border: 2px solid black;
+    border-radius: 10px;
+    margin: 20px;
+}
+
+
+/* footer */
+
+footer {
+    padding: 20px;
+    text-align: center;
+    background-color: var(--cor2);
+}
+
+footer p {
+    margin: 10px;
+    font-size: 1em;
+}
+
+
+/* responsividade */
+
+@media (max-width: 900px) {
+    section#mencoes article {
+        margin: 10px;
+        width: 40vw;
+    }
+}
+
+@media (max-width: 700px) {
+    .row {
+        flex-direction: column;
+    }
+    section#mencoes article {
+        margin-top: 20px;
+        width: 85vw;
+    }
+}
+
+
+/* slide show */
+
+.container-slider {
+    position: relative;
+    width: 700px;
+    height: 605px;
+    margin: 50px auto;
+    overflow: hidden;
+    background-color: #333;
+    padding: 0;
+    border-radius: 10px;
+}
+
+.slides {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+    width: auto;
+}
+
+.slide {
+    min-width: 700px;
+    height: 605px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.slide img {
+    width: 700px;
+    height: 605px;
+    display: block;
+    object-fit: cover;
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.5);
+}
+
+.botao-anterior,
+.botao-proximo {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.5em;
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    z-index: 10;
+    border-radius: 5px;
+}
+
+.botao-anterior {
+    left: 10px;
+}
+
+.botao-proximo {
+    right: 10px;
+}
+
+.botao-anterior:hover,
+.botao-proximo:hover {
+    background-color: rgba(0, 0, 0, 0.7);
+}
